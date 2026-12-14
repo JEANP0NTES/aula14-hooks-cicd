@@ -1,0 +1,19 @@
+name: CI Simples
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verificacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Executar mensagem de teste
+        run: echo "Pipeline de CI executada com sucesso no GitHub Actions!"
+
+      - name: Listar arquivos do projeto
+        run: ls -la
